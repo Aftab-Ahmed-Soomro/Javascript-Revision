@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple tasks - html, css and javascript</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #3b82f6;
+        }
+        form {
+            background: #fff;
+            max-width: 400px;
+            margin: 0 auto 40px auto;
+            padding: 32px 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(59, 130, 246, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #2563eb;
+        }
+        input[type="email"], input[type="text"] {
+            padding: 10px 12px;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
+        button[type="submit"] {
+            background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 0;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(90deg, #2563eb 0%, #6366f1 100%);
+        }
+
+        /* Modal */
+        #modalOpener {
+            display: inline-block;
+            background: #6366f1;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 auto 24px auto;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+            transition: background 0.2s;
+        }
+        #modalOpener:hover {
+            background: #3b82f6;
+        }
+        #modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(30, 41, 59, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        #modalContent {
+            background: #fff;
+            width: 320px;
+            padding: 32px 24px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+            text-align: center;
+            position: relative;
+        }
+        #closeModal {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #6366f1;
+            cursor: pointer;
+        }
+
+        /* Theme Changer */
+        #togglerBtn {
+            display: block;
+            margin: 40px auto 0 auto;
+            background: linear-gradient(90deg, #6366f1 0%, #3b82f6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+            transition: background 0.2s;
+        }
+        #togglerBtn:hover {
+            background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%);
+        }
+        #togglerDiv {
+            background-color: aliceblue;
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 400px;
+            margin: 24px auto 40px auto;
+            box-shadow: 0 4px 24px rgba(59, 130, 246, 0.08);
+            text-align: center;
+            transition: background 0.3s;
+        }
+        #togglerPara {
+            color: black;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Form Validation -->
+    <h1>Form Validation</h1>
+    <form id="myForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <label for="message">Message</label>
+        <input type="text" id="message" placeholder="Type your message">
+        <button type="submit">Click to Submit</button>
+    </form>
+    <!-- Form Validation ends -->
+
+    <!-- Modal -->
+    <h1>Modal</h1>
+    <p id="modalOpener" style="max-width: 200px; display: flex; justify-content: center; align-items: center;">Click to open the modal</p>
+    <div id="modal">
+        <div id="modalContent">
+            <button id="closeModal" title="Close">&times;</button>
+            <h2 style="color:#3b82f6;">Welcome!</h2>
+            <p>This is a beautiful modal window.</p>
+        </div>
+    </div>
+    <!-- Modal ends -->
+
+    <!-- Theme Changer -->
+    <button id="togglerBtn">Theme Toggler</button>
+    <div id="togglerDiv">
+        <p id="togglerPara">Hello World</p>
+    </div>
+    <!-- Theme Changer ends -->
+
+    <script>
+        // Remove document.write for cleaner UI
+
+        // Form
+        const email = document.getElementById("email")
+        const userName = document.getElementById("name")
+        const message = document.getElementById("message")
+
+        document.getElementById("myForm").addEventListener("submit", function(e) {
+            e.preventDefault()
+            console.log(email.value, userName.value, message.value)
+        })
+
+        // Modal
+        const modal = document.getElementById("modal")
+        const modalOpener = document.getElementById("modalOpener")
+        const closeModal = document.getElementById("closeModal")
+
+        modalOpener.addEventListener("click", function() {
+            modal.style.display = "flex"
+        })
+        closeModal.addEventListener("click", function() {
+            modal.style.display = "none"
+        })
+        window.addEventListener("click", function(e) {
+            if (e.target === modal) {
+                modal.style.display = "none"
+            }
+        })
+
+        // Theme Changer
+        const togglerDiv = document.getElementById("togglerDiv") 
+        const togglerPara = document.getElementById("togglerPara") 
+
+        document.getElementById("togglerBtn").addEventListener("click", function() {
+            if (togglerDiv.style.backgroundColor === "aliceblue" && togglerPara.style.color ==="black") {
+                togglerDiv.style.backgroundColor =  "black"
+                togglerPara.style.color = "white"
+            } else {
+                togglerDiv.style.backgroundColor =  "aliceblue"
+                togglerPara.style.color = "black"
+            }
+        })
+    </script>
+</body>
+</html>
